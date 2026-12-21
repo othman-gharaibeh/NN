@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cat or Dog Classifier</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f3f6fb;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+        main {
+            width: min(90%, 520px);
+            box-sizing: border-box;
+            padding: 2.5rem;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 40px #17203318;
+        }
+        h1 { margin-top: 0; }
+        p { color: #596579; line-height: 1.6; }
+        form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+        input, button { font: inherit; }
+        input[type="file"] { width: 100%; }
+        button {
+            border: 0;
+            border-radius: 9px;
+            padding: 0.85rem 1rem;
+            background: #4263eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #364fc7; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Cat or Dog?</h1>
+        <p>Upload a photo and let the image classifier decide whether it shows a cat or a dog.</p>
+        <form method="post" enctype="multipart/form-data">
+            {# Protects this form submission against cross-site request forgery. #}
+            {% csrf_token %}
+            <label for="image">Choose an image</label>
+            <input id="image" type="file" name="image" accept="image/*" required>
+            <button type="submit">Classify image</button>
+        </form>
+    </main>
+</body>
+</html>

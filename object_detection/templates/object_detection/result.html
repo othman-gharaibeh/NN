@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classification result</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+        main { width: min(92%, 900px); margin: 3rem auto; }
+        .card {
+            padding: 2rem;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 40px #17203318;
+        }
+        .photo { display: block; max-width: 100%; max-height: 480px; margin: 1.5rem auto; border-radius: 12px; }
+        .label { margin: 0.5rem 0; font-size: 2.5rem; font-weight: 700; }
+        .confidence { color: #596579; }
+        a { color: #3658d4; }
+        table { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; }
+        th, td { padding: 0.8rem; border-bottom: 1px solid #e5e9f0; }
+        @media (max-width: 560px) {
+            main { margin: 1rem auto; }
+            .card { padding: 1.25rem; }
+            th, td { padding: 0.55rem 0.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="card">
+            <h1>Classification result</h1>
+            {# Shows the uploaded image associated with this prediction. #}
+            <img class="photo" src="{{ prediction.image.url }}" alt="Uploaded image">
+            {# Displays the classifier's label for this image. #}
+            <p class="label">{{ prediction.label }}</p>
+            {# Displays confidence as a whole-number percentage. #}
+            <p class="confidence">Confidence: {{ prediction.confidence_percent }}%</p>
+            {# Shows when the prediction was created. #}
+            <p>{{ prediction.created_at }}</p>
+            {# Builds the link to the named upload route. #}
+            <p><a href="{% url 'upload' %}">Classify another image</a></p>
+        </section>
+        <section class="card" style="margin-top: 1.5rem;">
+            <h2>Recent predictions</h2>
+            <table>
+                <thead>
+                    <tr><th>Label</th><th>Confidence</th><th>When</th></tr>
+                </thead>
+                <tbody>
+                    {# Iterates through the recent predictions supplied by the view. #}
+                    {% for p in history %}
+                    <tr>
+                        {# Shows this prediction's label. #}
+                        <td>{{ p.label }}</td>
+                        {# Shows this prediction's confidence percentage. #}
+                        <td>{{ p.confidence_percent }}%</td>
+                        {# Shows when this prediction was created. #}
+                        <td>{{ p.created_at }}</td>
+                    </tr>
+                    {% empty %}
+                    {# Provides a message when there are no saved predictions. #}
+                    <tr><td colspan="3">No predictions yet.</td></tr>
+                    {# Ends the loop over recent predictions. #}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
