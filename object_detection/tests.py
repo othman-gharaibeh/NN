@@ -29,10 +29,10 @@ class PredictionViewsTests(TestCase):
             response = upload_view(request)
 
         self.assertEqual(response.status_code, 200)
-        render_template.assert_called_once_with(
-            request,
-            'object_detection/upload.html',
-        )
+        render_template.assert_called_once()
+        rendered_request, template_name = render_template.call_args.args
+        self.assertIs(rendered_request._request, request)
+        self.assertEqual(template_name, 'object_detection/upload.html')
 
     @patch('object_detection.views.upload_view.classify_image', return_value=('Cat', 0.7))
     def test_post_saves_prediction_then_redirects_to_result(self, classify_image):
